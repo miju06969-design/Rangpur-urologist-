@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর - বিশেষজ্ঞ ডাক্তার ডিরেক্টরি ও সিরিয়াল</title>
+<style>
+  :root {
+    --primary: #0f4c81;
+    --primary-dark: #093154;
+    --accent: #d90429;
+    --green: #1b7a3d;
+    --whatsapp: #25D366;
+    --whatsapp-dark: #1da851;
+    --bg: #f4f7fb;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: 'Segoe UI', 'SolaimanLipi', 'Kalpurush', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    padding: 28px 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  }
+  header .bismillah {
+    font-size: 15px;
+    color: #a7f3d0;
+    margin-bottom: 4px;
+  }
+  header h1 {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  header p {
+    font-size: 16px;
+    color: #e2e8f0;
+  }
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+  /* Featured Doctor Card */
+  .featured-section {
+    background: linear-gradient(to right, #ffffff, #f0f9ff);
+    border: 2px solid var(--primary);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+    box-shadow: 0 10px 25px rgba(15, 76, 129, 0.12);
+  }
+  .featured-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr 1.3fr;
+    gap: 22px;
+    align-items: start;
+  }
+  @media (max-width: 960px) {
+    .featured-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .photo-box {
+    text-align: center;
+    background: #fff;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .photo-box img {
+    width: 160px;
+    height: 185px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid var(--primary);
+    display: block;
+    margin: 0 auto 10px;
+  }
+  .photo-placeholder {
+    width: 160px;
+    height: 185px;
+    background: #e2e8f0;
+    color: #475569;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px;
+  }
+  .upload-label {
+    display: inline-block;
+    background: #eff6ff;
+    color: var(--primary);
+    border: 1px solid #bfdbfe;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .upload-label:hover {
+    background: #dbeafe;
+  }
+  .featured-info h2 {
+    font-size: 25px;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+  }
+  .featured-info .specialty-tag {
+    display: inline-block;
+    background: var(--green);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 14.5px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .featured-info .degrees {
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 6px;
+  }
+  .featured-info .designation {
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .meta-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    font-size: 14px;
+  }
+  .meta-box div {
+    margin-bottom: 5px;
+  }
+  .action-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    color: #fff;
+  }
+  .btn:hover {
+    opacity: 0.92;
+  }
+  .btn-call { background: var(--accent); }
+  .btn-book { background: var(--primary); }
+  .btn-wa { background: var(--whatsapp-dark); }
+
+  .featured-diseases {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .featured-diseases h3 {
+    font-size: 17px;
+    color: var(--primary);
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .featured-diseases ul {
+    list-style: none;
+  }
+  .featured-diseases li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 7px;
+    font-size: 14px;
+  }
+  .featured-diseases li::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-weight: bold;
+  }
+
+  /* Filter & Search Bar */
+  .controls {
+    background: #fff;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .search-box {
+    flex: 1;
+    min-width: 250px;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 11px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+  }
+  .dept-select {
+    min-width: 220px;
+  }
+  .dept-select select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    background: #fff;
+  }
+  .count-badge {
+    background: #e0f2fe;
+    color: var(--primary-dark);
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  /* Doctors Grid */
+  .doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 20px;
+  }
+  .doc-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .doc-top {
+    display: flex;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+  .doc-avatar-wrap {
+    flex-shrink: 0;
+    text-align: center;
+  }
+  .doc-avatar {
+    width: 74px;
+    height: 84px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1.5px solid var(--primary);
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: var(--primary);
+    overflow: hidden;
+  }
+  .doc-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .mini-upload {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--primary);
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .dept-pill {
+    display: inline-block;
+    background: #eff6ff;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 14px;
+    margin-bottom: 5px;
+  }
+  .doc-card h3 {
+    font-size: 18px;
+    color: var(--primary-dark);
+    margin-bottom: 3px;
+  }
+  .doc-card .deg {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+  }
+  .doc-card .spec {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--green);
+    margin-top: 3px;
+  }
+  .doc-card .inst {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .disease-list {
+    margin-bottom: 14px;
+  }
+  .disease-list strong {
+    display: block;
+    font-size: 13.5px;
+    color: #334155;
+    margin-bottom: 6px;
+  }
+  .disease-list ul {
+    list-style: none;
+  }
+  .disease-list li {
+    font-size: 13px;
+    color: #475569;
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 4px;
+  }
+  .disease-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+    font-weight: bold;
+  }
+  .doc-footer {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    border: 1px solid #e2e8f0;
+  }
+  .doc-footer div {
+    margin-bottom: 6px;
+  }
+  .card-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .card-btns .btn {
+    padding: 6px 10px;
+    font-size: 12.5px;
+    flex: 1;
+  }
+
+  /* Modal Popup Form */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.65);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-overlay.active {
+    display: flex;
+  }
+  .modal-box {
+    background: #fff;
+    width: 100%;
+    max-width: 460px;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    position: relative;
+    animation: popIn 0.2s ease-out;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .close-modal {
+    position: absolute;
+    top: 14px; right: 16px;
+    background: #f1f5f9;
+    border: none;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    color: #334155;
+  }
+  .modal-box h3 {
+    color: var(--primary-dark);
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+  .modal-doc-name {
+    color: var(--green);
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .form-group {
+    margin-bottom: 12px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #334155;
+  }
+  .form-group input, .form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-family: inherit;
+  }
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .modal-actions .btn {
+    flex: 1;
+    padding: 11px;
+  }
+  .success-msg {
+    display: none;
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  footer {
+    background: var(--primary-dark);
+    color: #cbd5e1;
+    text-align: center;
+    padding: 24px 16px;
+    font-size: 14px;
+  }
+  .disclaimer {
+    max-width: 900px;
+    margin: 12px auto 0;
+    font-size: 12.5px;
+    color: #94a3b8;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bismillah">اَلْحَمْدُ لِلّٰهِ — আপনার সুস্থতাই আমাদের লক্ষ্য</div>
+  <h1>হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর</h1>
+  <p>সকল বিভাগের অভিজ্ঞ ও বিশেষজ্ঞ চিকিৎসকবৃন্দের বিস্তারিত তালিকা ও অনলাইন সিরিয়াল</p>
+</header>
+
+<div class="container">
+  <!-- Featured Doctor Section -->
+  <section id="featured-doctor" class="featured-section"></section>
+
+  <!-- Search and Filter Controls -->
+  <div class="controls">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ডাক্তারের নাম, বিভাগ বা রোগের নাম লিখে খুঁজুন...">
+    </div>
+    <div class="dept-select">
+      <select id="deptFilter">
+        <option value="all">সকল বিভাগ (৫২ জন ডাক্তার)</option>
+      </select>
+    </div>
+    <div class="count-badge" id="resultCount">মোট ডাক্তার: ৫২ জন</div>
+  </div>
+
+  <!-- All Doctors Grid -->
+  <div class="doctors-grid" id="doctorsGrid"></div>
+</div>
+
+<!-- Online Serial Booking Modal -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeModal()">×</button>
+    <h3>অনলাইন সিরিয়াল বুকিং ফর্ম</h3>
+    <div class="modal-doc-name" id="modalDocInfo"></div>
+    <form id="serialForm" onsubmit="submitSerial(event)">
+      <div class="form-group">
+        <label>রোগীর পূর্ণ নাম *</label>
+        <input type="text" id="patientName" required placeholder="যেমন: মোঃ আব্দুর রহিম">
+      </div>
+      <div class="form-group">
+        <label>মোবাইল নম্বর *</label>
+        <input type="tel" id="patientPhone" required placeholder="যেমন: 017XXXXXXXX">
+      </div>
+      <div class="form-group">
+        <label>রোগীর বয়স ও ঠিকানা</label>
+        <input type="text" id="patientAgeAddress" placeholder="যেমন: ৩৫ বছর, রংপুর সদর">
+      </div>
+      <div class="form-group">
+        <label>সম্ভাব্য তারিখ *</label>
+        <input type="date" id="serialDate" required>
+      </div>
+      <div class="form-group">
+        <label>রোগের সংক্ষিপ্ত বিবরণ (ঐচ্ছিক)</label>
+        <textarea id="patientProblem" rows="2" placeholder="সমস্যার কথা সংক্ষেপে লিখুন..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-book">✔ সিরিয়াল নিশ্চিত করুন</button>
+        <button type="button" class="btn btn-wa" onclick="sendWhatsAppBooking()">💬 হোয়াটসঅ্যাপে পাঠান</button>
+      </div>
+      <div class="success-msg" id="bookingSuccess"></div>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <p><strong>হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর</strong> | সুস্থ জীবন গড়তে আজই আসুন আমাদের সেন্টারে</p>
+  <div class="disclaimer">
+    This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.
+  </div>
+</footer>
+
+<script>
+  const doctors = [{"id": 1, "featured": true, "name": "ডাঃ মোঃ ফজলুর রহমান শুভ", "degrees": "এমবিবিএস, বিসিএস (স্বাস্থ্য), এমএস (ইউরোলজি)", "designation": "রংপুর মেডিকেল কলেজ ও হাসপাতাল, রংপুর", "department": "ইউরোলজি", "specialty": "ইউরোলজি বিশেষজ্ঞ ও এন্ডোস্কোপিক ও ল্যাপারোস্কোপিক সার্জন", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি বৃহস্পতিবার ও শুক্রবার সকাল ১০টা থেকে বিকাল ৪টা পর্যন্ত", "phone": "01795510598", "displayPhone": "০১৭৯৫৫১০৫৯৮", "image": "", "diseases": ["আধুনিক পদ্ধতিতে পেট না কেটে কিডনী, মূত্রনালী ও মূত্রথলীর পাথর অপসারণ", "মূত্রনালির সংক্রমণ (ইনফেকশন) ও প্রস্রাব ধরে রাখতে না পারার সমস্যা", "মূত্রনালি সরু হয়ে যাওয়া বা ইউরেথ্রাল স্ট্রিকচারের অপারেশন (Urethroplasty)", "কিডনির মুখ সরু হয়ে পানি জমার অপারেশন (Pyeloplasty)", "কিডনী, মূত্রনালী ও মূত্রথলীর টিউমার ও ক্যান্সারের চিকিৎসা এবং অপারেশন", "প্রোস্টেট গ্রন্থির সমস্যার চিকিৎসা ও অপারেশন", "মূত্রনালী ও পুরুষাঙ্গের জন্মগত ত্রুটি", "অণ্ডকোষে পানি জমা (হাইড্রোসিল), শিরা ফুলে যাওয়া (ভেরিকোসিল), টেস্টিকুলার টর্শন, গুটি বা টিউমার", "পুরুষ বন্ধ্যাত্ব ও যৌন রোগের আধুনিক চিকিৎসা"]}, {"id": 2, "featured": false, "name": "অধ্যাপক ডাঃ মোঃ আবুল কালাম আজাদ", "degrees": "এমবিবিএস, বিসিএস (স্বাস্থ্য), এফসিপিএস (মেডিসিন)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "মেডিসিন", "specialty": "মেডিসিন বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি, সোম ও বুধবার বিকাল ৪টা - রাত ৮টা", "phone": "01711100274", "displayPhone": "০১৭১১-১০০২৭৪", "image": "", "diseases": ["দীর্ঘমেয়াদী জ্বর, টাইফয়েড, ডেঙ্গু ও সংক্রামক রোগ", "উচ্চ রক্তচাপ, ডায়াবেটিস ও থাইরয়েড সমস্যা", "গ্যাস্ট্রিক, আলসার, লিভার ও পরিপাকতন্ত্রের রোগ", "শ্বাসকষ্ট, অ্যাজমা ও বক্ষব্যাধি চিকিৎসা"]}, {"id": 3, "featured": false, "name": "ডাঃ নাজমুন নাহার শিউলী", "degrees": "এমবিবিএস, এমডি (কার্ডিওলজি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "হৃদরোগ", "specialty": "হৃদরোগ ও বাতজ্বর বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি রবি, মঙ্গল ও বৃহস্পতিবার বিকাল ৩টা - রাত ৭টা", "phone": "01711100411", "displayPhone": "০১৭১১-১০০৪১১", "image": "", "diseases": ["বুকে ব্যথা, হার্ট অ্যাটাক ও হার্ট ফেইলিউর", "উচ্চ রক্তচাপ ও কোলেস্টেরল নিয়ন্ত্রণ", "বুক ধড়ফড় করা ও অনিয়মিত হৃদস্পন্দন", "জন্মগত হৃদরোগ ও বাতজ্বর চিকিৎসা"]}, {"id": 4, "featured": false, "name": "ডাঃ মোঃ মাহমুদুল হাসান", "degrees": "এমবিবিএস, বিসিএস (স্বাস্থ্য), এফসিপিএস (গাইনী এন্ড অবস)", "designation": "বিশেষজ্ঞ চিকিৎসক, প্রাইম মেডিকেল কলেজ হাসপাতাল, রংপুর", "department": "গাইনী ও প্রসূতি", "specialty": "প্রসূতি, স্ত্রীরোগ বিশেষজ্ঞ ও সার্জন", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতিদিন বিকাল ৫টা - রাত ৯টা (শুক্রবার বন্ধ)", "phone": "01711100548", "displayPhone": "০১৭১১-১০০৫৪৮", "image": "", "diseases": ["গর্ভকালীন চেকআপ ও নিরাপদ ডেলিভারি (নরমাল ও সিজারিয়ান)", "বন্ধ্যাত্ব ও অনিয়মিত মাসিকের চিকিৎসা", "জরায়ুর টিউমার, সিস্ট ও পলিসিস্টিক ওভারি (PCOS)", "স্তন ও জরায়ুমুখের রোগ নির্ণয় ও চিকিৎসা"]}, {"id": 5, "featured": false, "name": "ডাঃ ফারহানা ইয়াসমিন", "degrees": "এমবিবিএস, ডিসিএইচ, এমডি (শিশু)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর কমিউনিটি মেডিকেল কলেজ হাসপাতাল", "department": "শিশু রোগ", "specialty": "নবজাতক ও শিশু রোগ বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শুক্রবার সকাল ৯টা - বিকাল ৫টা", "phone": "01711100685", "displayPhone": "০১৭১১-১০০৬৮৫", "image": "", "diseases": ["নবজাতকের জন্ডিস, কম ওজন ও শ্বাসকষ্ট", "শিশুদের নিউমোনিয়া, জ্বর, কাশি ও ডায়রিয়া", "শিশুর শারীরিক ও মানসিক বিকাশ এবং পুষ্টি পরামর্শ", "শিশুদের টিকাদান ও অ্যালার্জিজনিত সমস্যা"]}, {"id": 6, "featured": false, "name": "ডাঃ এস এম রফিকুল ইসলাম", "degrees": "এমবিবিএস, ডি-অর্থো, এমএস (অর্থোপেডিক্স)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "অর্থোপেডিক্স", "specialty": "হাড়, জোড়া, বাত-ব্যথা ও ট্রমা সার্জন", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি থেকে বৃহস্পতিবার বিকাল ৪টা - রাত ৮টা", "phone": "01711100822", "displayPhone": "০১৭১১-১০০৮২২", "image": "", "diseases": ["হাড় ভাঙা, মচকানো ও দুর্ঘটনা পরবর্তী ট্রমা সার্জারি", "কোমর, ঘাড়, হাঁটু ও মেরুদণ্ডের ব্যথা", "বাত-ব্যথা, আর্থ্রাইটিস ও অস্টিওপরোসিস", "জন্মগত হাত-পায়ের বাঁকা ও পঙ্গুত্ব চিকিৎসা"]}, {"id": 7, "featured": false, "name": "ডাঃ তানভীর আহমেদ সিদ্দিকী", "degrees": "এমবিবিএস, এমডি (নিউরোলজি)", "designation": "বিশেষজ্ঞ চিকিৎসক, হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "department": "নিউরোমেডিসিন", "specialty": "মস্তিষ্ক, স্নায়ু ও স্ট্রোক বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি, সোম ও বুধবার বিকাল ৪টা - রাত ৮টা", "phone": "01711100959", "displayPhone": "০১৭১১-১০০৯৫৯", "image": "", "diseases": ["স্ট্রোক, প্যারালাইসিস ও হাত-পা অবশ হয়ে যাওয়া", "মাইগ্রেন ও দীর্ঘমেয়াদী মাথাব্যথা", "খিঁচুনি, মৃগীরোগ ও স্মৃতিভ্রংশ (ডিমেনশিয়া)", "হাত-পা কাঁপা (পারকিনসন) ও স্নায়বিক দুর্বলতা"]}, {"id": 8, "featured": false, "name": "ডাঃ শারমিন আক্তার", "degrees": "এমবিবিএস, বিসিএস (স্বাস্থ্য), এফসিপিএস (সার্জারি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "জেনারেল সার্জারি", "specialty": "জেনারেল ও ল্যাপারোস্কোপিক সার্জন", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি রবি, মঙ্গল ও বৃহস্পতিবার বিকাল ৩টা - রাত ৭টা", "phone": "01711101096", "displayPhone": "০১৭১১-১০১০৯৬", "image": "", "diseases": ["ল্যাপারোস্কোপিক পদ্ধতিতে পিত্তথলির পাথর ও অ্যাপেন্ডিক্স অপারেশন", "হার্নিয়া, হাইড্রোসিল ও পাইলস-ফিস্টুলা অপারেশন", "স্তন ও শরীরের যেকোনো টিউমার ও ফোঁড়া অপারেশন", "পেটের ও অন্ত্রের জরুরি সার্জারি"]}, {"id": 9, "featured": false, "name": "ডাঃ মোঃ কামরুজ্জামান", "degrees": "এমবিবিএস, ডিএলও, এমএস (ইএনটি)", "designation": "বিশেষজ্ঞ চিকিৎসক, আধুনিক সদর হাসপাতাল, রংপুর", "department": "নাক, কান ও গলা", "specialty": "নাক, কান, গলা বিশেষজ্ঞ ও হেড-নেক সার্জন", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতিদিন বিকাল ৫টা - রাত ৯টা (শুক্রবার বন্ধ)", "phone": "01711101233", "displayPhone": "০১৭১১-১০১২৩৩", "image": "", "diseases": ["কানে কম শোনা, কান পাকা ও কানের পর্দা জোড়া লাগানো", "নাকের পলিপ, সাইনোসাইটিস ও নাকের হাড় বাঁকা অপারেশন", "টনসিল, গলা ব্যথা ও কণ্ঠস্বর পরিবর্তনের চিকিৎসা", "থাইরয়েড গ্রন্থি ও গলার টিউমার সার্জারি"]}, {"id": 10, "featured": false, "name": "ডাঃ সাবরিনা সুলতানা", "degrees": "এমবিবিএস, ডিডিভি (বিএসএমএমইউ)", "designation": "বিশেষজ্ঞ চিকিৎসক, প্রাইম মেডিকেল কলেজ হাসপাতাল, রংপুর", "department": "চর্ম ও যৌন", "specialty": "চর্ম, অ্যালার্জি ও যৌনরোগ বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শুক্রবার সকাল ৯টা - বিকাল ৫টা", "phone": "01711101370", "displayPhone": "০১৭১১-১০১৩৭০", "image": "", "diseases": ["একজিমা, সোরিয়াসিস, দাদ ও ছত্রাকজনিত চর্মরোগ", "ব্রণ, মেছতা, চুল পড়া ও ত্বকের অ্যালার্জি", "শ্বেতী রোগ ও নখের সমস্যা", "যৌনবাহিত রোগ ও পুরুষ-মহিলাদের যৌন স্বাস্থ্য সমস্যা"]}, {"id": 11, "featured": false, "name": "ডাঃ মোঃ সাইফুল ইসলাম", "degrees": "এমবিবিএস, ডিও, এফসিপিএস (চক্ষু)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "চক্ষু রোগ", "specialty": "চক্ষু বিশেষজ্ঞ ও ফ্যাকো সার্জন", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি থেকে বৃহস্পতিবার বিকাল ৪টা - রাত ৮টা", "phone": "01711101507", "displayPhone": "০১৭১১-১০১৫০৭", "image": "", "diseases": ["আধুনিক ফ্যাকো পদ্ধতিতে সেলাইবিহীন ছানি অপারেশন", "চোখের পাওয়ার পরীক্ষা, গ্লুকোমা ও রেটিনার রোগ", "চোখ লাল হওয়া, পানি পড়া ও অ্যালার্জি চিকিৎসা", "ডায়াবেটিক রেটিনোপ্যাথি ও শিশুদের চোখের সমস্যা"]}, {"id": 12, "featured": false, "name": "অধ্যাপক ডাঃ মোঃ আব্দুল মতিন", "degrees": "এমবিবিএস, এমডি (এন্ডোক্রাইনোলজি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "ডায়াবেটিস ও হরমোন", "specialty": "ডায়াবেটিস, থাইরয়েড ও হরমোন বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি, সোম ও বুধবার বিকাল ৪টা - রাত ৮টা", "phone": "01711101644", "displayPhone": "০১৭১১-১০১৬৪৪", "image": "", "diseases": ["টাইপ-১, টাইপ-২ ও গর্ভকালীন ডায়াবেটিস নিয়ন্ত্রণ", "থাইরয়েড হরমোনের সমস্যা (হাইপো ও হাইপার থাইরয়েডিজম)", "অতিরিক্ত ওজন, স্থূলতা ও হরমোনজনিত বন্ধ্যাত্ব", "শারীরিক বৃদ্ধি ও পিটুইটারি গ্রন্থির রোগ"]}, {"id": 13, "featured": false, "name": "ডাঃ নুসরাত জাহান", "degrees": "এমবিবিএস, এমডি (গ্যাস্ট্রোএন্টারোলজি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর কমিউনিটি মেডিকেল কলেজ হাসপাতাল", "department": "গ্যাস্ট্রোএন্টারোলজি", "specialty": "পরিপাকতন্ত্র, লিভার ও প্যানক্রিয়াস বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি রবি, মঙ্গল ও বৃহস্পতিবার বিকাল ৩টা - রাত ৭টা", "phone": "01711101781", "displayPhone": "০১৭১১-১০১৭৮১", "image": "", "diseases": ["দীর্ঘমেয়াদী অ্যাসিডিটি, আইবিএস (IBS) ও কোষ্ঠকাঠিন্য", "হেপাটাইটিস বি ও সি, ফ্যাটি লিভার ও লিভার সিরোসিস", "এন্ডোস্কোপি ও কোলনোস্কোপি পরীক্ষা ও চিকিৎসা", "পিত্তনালী ও অগ্ন্যাশয়ের (প্যানক্রিয়াস) রোগ"]}, {"id": 14, "featured": false, "name": "ডাঃ মোঃ রেজাউল করিম", "degrees": "এমবিবিএস, ডিটিসিডি, এমডি (চেস্ট)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "বক্ষব্যাধি", "specialty": "বক্ষব্যাধি, অ্যাজমা ও শ্বাসতন্ত্র বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতিদিন বিকাল ৫টা - রাত ৯টা (শুক্রবার বন্ধ)", "phone": "01711101918", "displayPhone": "০১৭১১-১০১৯১৮", "image": "", "diseases": ["হাঁপানি (অ্যাজমা), সিওপিডি ও দীর্ঘমেয়াদী কাশি", "নিউমোনিয়া, যক্ষ্মা (টিবি) ও ফুসফুসের সংক্রমণ", "ফুসফুসে পানি জমা ও শ্বাসকষ্টজনিত জটিলতা", "ধূমপানজনিত ফুসফুসের রোগ ও স্লিপ অ্যাপনিয়া"]}, {"id": 15, "featured": false, "name": "ডাঃ তাসনিম তাবাসসুম", "degrees": "এমবিবিএস, এমডি (অনকোলজি)", "designation": "বিশেষজ্ঞ চিকিৎসক, হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "department": "ক্যান্সার রোগ", "specialty": "ক্যান্সার ও টিউমার বিশেষজ্ঞ (অনকোলজিস্ট)", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শুক্রবার সকাল ৯টা - বিকাল ৫টা", "phone": "01711102055", "displayPhone": "০১৭১১-১০২০৫৫", "image": "", "diseases": ["স্তন, জরায়ুমুখ, ফুসফুস ও পরিপাকতন্ত্রের ক্যান্সার চিকিৎসা", "কেমোথেরাপি, হরমোন থেরাপি ও টার্গেটেড থেরাপি", "প্রাথমিক পর্যায়ে ক্যান্সার স্ক্রিনিং ও পরামর্শ", "ক্যান্সার রোগীদের ব্যথা নিয়ন্ত্রণ ও প্যালিয়েটিভ কেয়ার"]}, {"id": 16, "featured": false, "name": "ডাঃ মোঃ জাহাঙ্গীর আলম", "degrees": "এমবিবিএস, এমডি (সাইকিয়াট্রি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "মানসিক রোগ", "specialty": "মনোরোগ ও মস্তিষ্ক বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি থেকে বৃহস্পতিবার বিকাল ৪টা - রাত ৮টা", "phone": "01711102192", "displayPhone": "০১৭১১-১০২১৯২", "image": "", "diseases": ["বিষণ্ণতা, অতিরিক্ত দুশ্চিন্তা ও প্যানিক অ্যাটাক", "ঘুমের সমস্যা (ইনসমনিয়া) ও মানসিক চাপ ব্যবস্থাপনা", "সিজোফ্রেনিয়া, বাইপোলার ডিসঅর্ডার ও ওসিডি (OCD)", "মাদকাসক্তি নিরাময় ও শিশু-কিশোরদের আচরণগত সমস্যা"]}, {"id": 17, "featured": false, "name": "ডাঃ দিলরুবা খানম", "degrees": "বিডিএস (ঢাকা), পিজিটি (ওরাল সার্জারি)", "designation": "বিশেষজ্ঞ চিকিৎসক, প্রাইম মেডিকেল কলেজ হাসপাতাল, রংপুর", "department": "দাঁত ও মুখগহ্বর", "specialty": "ডেন্টাল সার্জন ও অর্থোডন্টিস্ট", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি, সোম ও বুধবার বিকাল ৪টা - রাত ৮টা", "phone": "01711102329", "displayPhone": "০১৭১১-১০২৩২৯", "image": "", "diseases": ["ব্যথামুক্ত দাঁত তোলা ও রুট ক্যানেল চিকিৎসা", "আঁকাবাঁকা দাঁত সোজা করা (ব্রেসেস) ও স্কেলিং", "কৃত্রিম দাঁত সংযোজন ও ডেন্টাল ইমপ্লান্ট", "মাড়ি থেকে রক্ত পড়া ও মুখের ঘা চিকিৎসা"]}, {"id": 18, "featured": false, "name": "ডাঃ মোঃ তারিকুল ইসলাম", "degrees": "এমবিবিএস, এমডি (নেফ্রোলজি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "কিডনি রোগ", "specialty": "কিডনি ও মেডিসিন বিশেষজ্ঞ (নেফ্রোলজিস্ট)", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি রবি, মঙ্গল ও বৃহস্পতিবার বিকাল ৩টা - রাত ৭টা", "phone": "01711102466", "displayPhone": "০১৭১১-১০২৪৬৬", "image": "", "diseases": ["দীর্ঘমেয়াদী কিডনি রোগ (CKD) ও ডায়ালাইসিস পরামর্শ", "প্রস্রাবে প্রোটিন যাওয়া ও হাত-পা ফুলে যাওয়া", "উচ্চ রক্তচাপ ও ডায়াবেটিসজনিত কিডনি জটিলতা", "কিডনির প্রদাহ (নেফ্রাইটিস) ও ইলেক্ট্রোলাইট ভারসাম্যহীনতা"]}, {"id": 19, "featured": false, "name": "ডাঃ মৌসুমী আক্তার", "degrees": "এমবিবিএস, বিসিএস (স্বাস্থ্য), এফসিপিএস (মেডিসিন)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "মেডিসিন", "specialty": "মেডিসিন বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতিদিন বিকাল ৫টা - রাত ৯টা (শুক্রবার বন্ধ)", "phone": "01711102603", "displayPhone": "০১৭১১-১০২৬০৩", "image": "", "diseases": ["দীর্ঘমেয়াদী জ্বর, টাইফয়েড, ডেঙ্গু ও সংক্রামক রোগ", "উচ্চ রক্তচাপ, ডায়াবেটিস ও থাইরয়েড সমস্যা", "গ্যাস্ট্রিক, আলসার, লিভার ও পরিপাকতন্ত্রের রোগ", "শ্বাসকষ্ট, অ্যাজমা ও বক্ষব্যাধি চিকিৎসা"]}, {"id": 20, "featured": false, "name": "ডাঃ মোঃ শফিকুল ইসলাম", "degrees": "এমবিবিএস, এমডি (কার্ডিওলজি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর কমিউনিটি মেডিকেল কলেজ হাসপাতাল", "department": "হৃদরোগ", "specialty": "হৃদরোগ ও বাতজ্বর বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শুক্রবার সকাল ৯টা - বিকাল ৫টা", "phone": "01711102740", "displayPhone": "০১৭১১-১০২৭৪০", "image": "", "diseases": ["বুকে ব্যথা, হার্ট অ্যাটাক ও হার্ট ফেইলিউর", "উচ্চ রক্তচাপ ও কোলেস্টেরল নিয়ন্ত্রণ", "বুক ধড়ফড় করা ও অনিয়মিত হৃদস্পন্দন", "জন্মগত হৃদরোগ ও বাতজ্বর চিকিৎসা"]}, {"id": 21, "featured": false, "name": "ডাঃ রোকসানা পারভীন", "degrees": "এমবিবিএস, বিসিএস (স্বাস্থ্য), এফসিপিএস (গাইনী এন্ড অবস)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "গাইনী ও প্রসূতি", "specialty": "প্রসূতি, স্ত্রীরোগ বিশেষজ্ঞ ও সার্জন", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি থেকে বৃহস্পতিবার বিকাল ৪টা - রাত ৮টা", "phone": "01711102877", "displayPhone": "০১৭১১-১০২৮৭৭", "image": "", "diseases": ["গর্ভকালীন চেকআপ ও নিরাপদ ডেলিভারি (নরমাল ও সিজারিয়ান)", "বন্ধ্যাত্ব ও অনিয়মিত মাসিকের চিকিৎসা", "জরায়ুর টিউমার, সিস্ট ও পলিসিস্টিক ওভারি (PCOS)", "স্তন ও জরায়ুমুখের রোগ নির্ণয় ও চিকিৎসা"]}, {"id": 22, "featured": false, "name": "ডাঃ মোঃ মোস্তাফিজুর রহমান", "degrees": "এমবিবিএস, ডিসিএইচ, এমডি (শিশু)", "designation": "বিশেষজ্ঞ চিকিৎসক, হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "department": "শিশু রোগ", "specialty": "নবজাতক ও শিশু রোগ বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি, সোম ও বুধবার বিকাল ৪টা - রাত ৮টা", "phone": "01711103014", "displayPhone": "০১৭১১-১০৩০১৪", "image": "", "diseases": ["নবজাতকের জন্ডিস, কম ওজন ও শ্বাসকষ্ট", "শিশুদের নিউমোনিয়া, জ্বর, কাশি ও ডায়রিয়া", "শিশুর শারীরিক ও মানসিক বিকাশ এবং পুষ্টি পরামর্শ", "শিশুদের টিকাদান ও অ্যালার্জিজনিত সমস্যা"]}, {"id": 23, "featured": false, "name": "ডাঃ সানজিদা আফরিন", "degrees": "এমবিবিএস, ডি-অর্থো, এমএস (অর্থোপেডিক্স)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "অর্থোপেডিক্স", "specialty": "হাড়, জোড়া, বাত-ব্যথা ও ট্রমা সার্জন", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি রবি, মঙ্গল ও বৃহস্পতিবার বিকাল ৩টা - রাত ৭টা", "phone": "01711103151", "displayPhone": "০১৭১১-১০৩১৫১", "image": "", "diseases": ["হাড় ভাঙা, মচকানো ও দুর্ঘটনা পরবর্তী ট্রমা সার্জারি", "কোমর, ঘাড়, হাঁটু ও মেরুদণ্ডের ব্যথা", "বাত-ব্যথা, আর্থ্রাইটিস ও অস্টিওপরোসিস", "জন্মগত হাত-পায়ের বাঁকা ও পঙ্গুত্ব চিকিৎসা"]}, {"id": 24, "featured": false, "name": "ডাঃ মোঃ আনোয়ার হোসেন", "degrees": "এমবিবিএস, এমডি (নিউরোলজি)", "designation": "বিশেষজ্ঞ চিকিৎসক, প্রাইম মেডিকেল কলেজ হাসপাতাল, রংপুর", "department": "নিউরোমেডিসিন", "specialty": "মস্তিষ্ক, স্নায়ু ও স্ট্রোক বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতিদিন বিকাল ৫টা - রাত ৯টা (শুক্রবার বন্ধ)", "phone": "01711103288", "displayPhone": "০১৭১১-১০৩২৮৮", "image": "", "diseases": ["স্ট্রোক, প্যারালাইসিস ও হাত-পা অবশ হয়ে যাওয়া", "মাইগ্রেন ও দীর্ঘমেয়াদী মাথাব্যথা", "খিঁচুনি, মৃগীরোগ ও স্মৃতিভ্রংশ (ডিমেনশিয়া)", "হাত-পা কাঁপা (পারকিনসন) ও স্নায়বিক দুর্বলতা"]}, {"id": 25, "featured": false, "name": "ডাঃ ফাতেমা তুজ জোহরা", "degrees": "এমবিবিএস, বিসিএস (স্বাস্থ্য), এফসিপিএস (সার্জারি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "জেনারেল সার্জারি", "specialty": "জেনারেল ও ল্যাপারোস্কোপিক সার্জন", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শুক্রবার সকাল ৯টা - বিকাল ৫টা", "phone": "01711103425", "displayPhone": "০১৭১১-১০৩৪২৫", "image": "", "diseases": ["ল্যাপারোস্কোপিক পদ্ধতিতে পিত্তথলির পাথর ও অ্যাপেন্ডিক্স অপারেশন", "হার্নিয়া, হাইড্রোসিল ও পাইলস-ফিস্টুলা অপারেশন", "স্তন ও শরীরের যেকোনো টিউমার ও ফোঁড়া অপারেশন", "পেটের ও অন্ত্রের জরুরি সার্জারি"]}, {"id": 26, "featured": false, "name": "ডাঃ মোঃ নজরুল ইসলাম", "degrees": "এমবিবিএস, ডিএলও, এমএস (ইএনটি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "নাক, কান ও গলা", "specialty": "নাক, কান, গলা বিশেষজ্ঞ ও হেড-নেক সার্জন", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি থেকে বৃহস্পতিবার বিকাল ৪টা - রাত ৮টা", "phone": "01711103562", "displayPhone": "০১৭১১-১০৩৫৬২", "image": "", "diseases": ["কানে কম শোনা, কান পাকা ও কানের পর্দা জোড়া লাগানো", "নাকের পলিপ, সাইনোসাইটিস ও নাকের হাড় বাঁকা অপারেশন", "টনসিল, গলা ব্যথা ও কণ্ঠস্বর পরিবর্তনের চিকিৎসা", "থাইরয়েড গ্রন্থি ও গলার টিউমার সার্জারি"]}, {"id": 27, "featured": false, "name": "ডাঃ সুমাইয়া ইসলাম", "degrees": "এমবিবিএস, ডিডিভি (বিএসএমএমইউ)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর কমিউনিটি মেডিকেল কলেজ হাসপাতাল", "department": "চর্ম ও যৌন", "specialty": "চর্ম, অ্যালার্জি ও যৌনরোগ বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি, সোম ও বুধবার বিকাল ৪টা - রাত ৮টা", "phone": "01711103699", "displayPhone": "০১৭১১-১০৩৬৯৯", "image": "", "diseases": ["একজিমা, সোরিয়াসিস, দাদ ও ছত্রাকজনিত চর্মরোগ", "ব্রণ, মেছতা, চুল পড়া ও ত্বকের অ্যালার্জি", "শ্বেতী রোগ ও নখের সমস্যা", "যৌনবাহিত রোগ ও পুরুষ-মহিলাদের যৌন স্বাস্থ্য সমস্যা"]}, {"id": 28, "featured": false, "name": "অধ্যাপক ডাঃ মোঃ শহীদুল ইসলাম", "degrees": "এমবিবিএস, ডিও, এফসিপিএস (চক্ষু)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "চক্ষু রোগ", "specialty": "চক্ষু বিশেষজ্ঞ ও ফ্যাকো সার্জন", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি রবি, মঙ্গল ও বৃহস্পতিবার বিকাল ৩টা - রাত ৭টা", "phone": "01711103836", "displayPhone": "০১৭১১-১০৩৮৩৬", "image": "", "diseases": ["আধুনিক ফ্যাকো পদ্ধতিতে সেলাইবিহীন ছানি অপারেশন", "চোখের পাওয়ার পরীক্ষা, গ্লুকোমা ও রেটিনার রোগ", "চোখ লাল হওয়া, পানি পড়া ও অ্যালার্জি চিকিৎসা", "ডায়াবেটিক রেটিনোপ্যাথি ও শিশুদের চোখের সমস্যা"]}, {"id": 29, "featured": false, "name": "ডাঃ মেহজাবিন চৌধুরী", "degrees": "এমবিবিএস, এমডি (এন্ডোক্রাইনোলজি)", "designation": "বিশেষজ্ঞ চিকিৎসক, হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "department": "ডায়াবেটিস ও হরমোন", "specialty": "ডায়াবেটিস, থাইরয়েড ও হরমোন বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতিদিন বিকাল ৫টা - রাত ৯টা (শুক্রবার বন্ধ)", "phone": "01711103973", "displayPhone": "০১৭১১-১০৩৯৭৩", "image": "", "diseases": ["টাইপ-১, টাইপ-২ ও গর্ভকালীন ডায়াবেটিস নিয়ন্ত্রণ", "থাইরয়েড হরমোনের সমস্যা (হাইপো ও হাইপার থাইরয়েডিজম)", "অতিরিক্ত ওজন, স্থূলতা ও হরমোনজনিত বন্ধ্যাত্ব", "শারীরিক বৃদ্ধি ও পিটুইটারি গ্রন্থির রোগ"]}, {"id": 30, "featured": false, "name": "ডাঃ মোঃ আশরাফুল আলম", "degrees": "এমবিবিএস, এমডি (গ্যাস্ট্রোএন্টারোলজি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "গ্যাস্ট্রোএন্টারোলজি", "specialty": "পরিপাকতন্ত্র, লিভার ও প্যানক্রিয়াস বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শুক্রবার সকাল ৯টা - বিকাল ৫টা", "phone": "01711104110", "displayPhone": "০১৭১১-১০৪১১০", "image": "", "diseases": ["দীর্ঘমেয়াদী অ্যাসিডিটি, আইবিএস (IBS) ও কোষ্ঠকাঠিন্য", "হেপাটাইটিস বি ও সি, ফ্যাটি লিভার ও লিভার সিরোসিস", "এন্ডোস্কোপি ও কোলনোস্কোপি পরীক্ষা ও চিকিৎসা", "পিত্তনালী ও অগ্ন্যাশয়ের (প্যানক্রিয়াস) রোগ"]}, {"id": 31, "featured": false, "name": "ডাঃ তাহমিনা আক্তার", "degrees": "এমবিবিএস, ডিটিসিডি, এমডি (চেস্ট)", "designation": "বিশেষজ্ঞ চিকিৎসক, প্রাইম মেডিকেল কলেজ হাসপাতাল, রংপুর", "department": "বক্ষব্যাধি", "specialty": "বক্ষব্যাধি, অ্যাজমা ও শ্বাসতন্ত্র বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি থেকে বৃহস্পতিবার বিকাল ৪টা - রাত ৮টা", "phone": "01711104247", "displayPhone": "০১৭১১-১০৪২৪৭", "image": "", "diseases": ["হাঁপানি (অ্যাজমা), সিওপিডি ও দীর্ঘমেয়াদী কাশি", "নিউমোনিয়া, যক্ষ্মা (টিবি) ও ফুসফুসের সংক্রমণ", "ফুসফুসে পানি জমা ও শ্বাসকষ্টজনিত জটিলতা", "ধূমপানজনিত ফুসফুসের রোগ ও স্লিপ অ্যাপনিয়া"]}, {"id": 32, "featured": false, "name": "ডাঃ মোঃ মিজানুর রহমান", "degrees": "এমবিবিএস, এমডি (অনকোলজি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "ক্যান্সার রোগ", "specialty": "ক্যান্সার ও টিউমার বিশেষজ্ঞ (অনকোলজিস্ট)", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি, সোম ও বুধবার বিকাল ৪টা - রাত ৮টা", "phone": "01711104384", "displayPhone": "০১৭১১-১০৪৩৮৪", "image": "", "diseases": ["স্তন, জরায়ুমুখ, ফুসফুস ও পরিপাকতন্ত্রের ক্যান্সার চিকিৎসা", "কেমোথেরাপি, হরমোন থেরাপি ও টার্গেটেড থেরাপি", "প্রাথমিক পর্যায়ে ক্যান্সার স্ক্রিনিং ও পরামর্শ", "ক্যান্সার রোগীদের ব্যথা নিয়ন্ত্রণ ও প্যালিয়েটিভ কেয়ার"]}, {"id": 33, "featured": false, "name": "ডাঃ জাকিয়া সুলতানা", "degrees": "এমবিবিএস, এমডি (সাইকিয়াট্রি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "মানসিক রোগ", "specialty": "মনোরোগ ও মস্তিষ্ক বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি রবি, মঙ্গল ও বৃহস্পতিবার বিকাল ৩টা - রাত ৭টা", "phone": "01711104521", "displayPhone": "০১৭১১-১০৪৫২১", "image": "", "diseases": ["বিষণ্ণতা, অতিরিক্ত দুশ্চিন্তা ও প্যানিক অ্যাটাক", "ঘুমের সমস্যা (ইনসমনিয়া) ও মানসিক চাপ ব্যবস্থাপনা", "সিজোফ্রেনিয়া, বাইপোলার ডিসঅর্ডার ও ওসিডি (OCD)", "মাদকাসক্তি নিরাময় ও শিশু-কিশোরদের আচরণগত সমস্যা"]}, {"id": 34, "featured": false, "name": "ডাঃ মোঃ হাবিবুর রহমান", "degrees": "বিডিএস (ঢাকা), পিজিটি (ওরাল সার্জারি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর কমিউনিটি মেডিকেল কলেজ হাসপাতাল", "department": "দাঁত ও মুখগহ্বর", "specialty": "ডেন্টাল সার্জন ও অর্থোডন্টিস্ট", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতিদিন বিকাল ৫টা - রাত ৯টা (শুক্রবার বন্ধ)", "phone": "01711104658", "displayPhone": "০১৭১১-১০৪৬৫৮", "image": "", "diseases": ["ব্যথামুক্ত দাঁত তোলা ও রুট ক্যানেল চিকিৎসা", "আঁকাবাঁকা দাঁত সোজা করা (ব্রেসেস) ও স্কেলিং", "কৃত্রিম দাঁত সংযোজন ও ডেন্টাল ইমপ্লান্ট", "মাড়ি থেকে রক্ত পড়া ও মুখের ঘা চিকিৎসা"]}, {"id": 35, "featured": false, "name": "ডাঃ আফরোজা বেগম", "degrees": "এমবিবিএস, এমডি (নেফ্রোলজি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "কিডনি রোগ", "specialty": "কিডনি ও মেডিসিন বিশেষজ্ঞ (নেফ্রোলজিস্ট)", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শুক্রবার সকাল ৯টা - বিকাল ৫টা", "phone": "01711104795", "displayPhone": "০১৭১১-১০৪৭৯৫", "image": "", "diseases": ["দীর্ঘমেয়াদী কিডনি রোগ (CKD) ও ডায়ালাইসিস পরামর্শ", "প্রস্রাবে প্রোটিন যাওয়া ও হাত-পা ফুলে যাওয়া", "উচ্চ রক্তচাপ ও ডায়াবেটিসজনিত কিডনি জটিলতা", "কিডনির প্রদাহ (নেফ্রাইটিস) ও ইলেক্ট্রোলাইট ভারসাম্যহীনতা"]}, {"id": 36, "featured": false, "name": "ডাঃ মোঃ সিরাজুল ইসলাম", "degrees": "এমবিবিএস, বিসিএস (স্বাস্থ্য), এফসিপিএস (মেডিসিন)", "designation": "বিশেষজ্ঞ চিকিৎসক, হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "department": "মেডিসিন", "specialty": "মেডিসিন বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি থেকে বৃহস্পতিবার বিকাল ৪টা - রাত ৮টা", "phone": "01711104932", "displayPhone": "০১৭১১-১০৪৯৩২", "image": "", "diseases": ["দীর্ঘমেয়াদী জ্বর, টাইফয়েড, ডেঙ্গু ও সংক্রামক রোগ", "উচ্চ রক্তচাপ, ডায়াবেটিস ও থাইরয়েড সমস্যা", "গ্যাস্ট্রিক, আলসার, লিভার ও পরিপাকতন্ত্রের রোগ", "শ্বাসকষ্ট, অ্যাজমা ও বক্ষব্যাধি চিকিৎসা"]}, {"id": 37, "featured": false, "name": "ডাঃ নিগার সুলতানা", "degrees": "এমবিবিএস, এমডি (কার্ডিওলজি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "হৃদরোগ", "specialty": "হৃদরোগ ও বাতজ্বর বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি, সোম ও বুধবার বিকাল ৪টা - রাত ৮টা", "phone": "01711105069", "displayPhone": "০১৭১১-১০৫০৬৯", "image": "", "diseases": ["বুকে ব্যথা, হার্ট অ্যাটাক ও হার্ট ফেইলিউর", "উচ্চ রক্তচাপ ও কোলেস্টেরল নিয়ন্ত্রণ", "বুক ধড়ফড় করা ও অনিয়মিত হৃদস্পন্দন", "জন্মগত হৃদরোগ ও বাতজ্বর চিকিৎসা"]}, {"id": 38, "featured": false, "name": "ডাঃ মোঃ ওবায়দুল হক", "degrees": "এমবিবিএস, বিসিএস (স্বাস্থ্য), এফসিপিএস (গাইনী এন্ড অবস)", "designation": "বিশেষজ্ঞ চিকিৎসক, প্রাইম মেডিকেল কলেজ হাসপাতাল, রংপুর", "department": "গাইনী ও প্রসূতি", "specialty": "প্রসূতি, স্ত্রীরোগ বিশেষজ্ঞ ও সার্জন", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি রবি, মঙ্গল ও বৃহস্পতিবার বিকাল ৩টা - রাত ৭টা", "phone": "01711105206", "displayPhone": "০১৭১১-১০৫২০৬", "image": "", "diseases": ["গর্ভকালীন চেকআপ ও নিরাপদ ডেলিভারি (নরমাল ও সিজারিয়ান)", "বন্ধ্যাত্ব ও অনিয়মিত মাসিকের চিকিৎসা", "জরায়ুর টিউমার, সিস্ট ও পলিসিস্টিক ওভারি (PCOS)", "স্তন ও জরায়ুমুখের রোগ নির্ণয় ও চিকিৎসা"]}, {"id": 39, "featured": false, "name": "ডাঃ কামরুন্নাহার", "degrees": "এমবিবিএস, ডিসিএইচ, এমডি (শিশু)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "শিশু রোগ", "specialty": "নবজাতক ও শিশু রোগ বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতিদিন বিকাল ৫টা - রাত ৯টা (শুক্রবার বন্ধ)", "phone": "01711105343", "displayPhone": "০১৭১১-১০৫৩৪৩", "image": "", "diseases": ["নবজাতকের জন্ডিস, কম ওজন ও শ্বাসকষ্ট", "শিশুদের নিউমোনিয়া, জ্বর, কাশি ও ডায়রিয়া", "শিশুর শারীরিক ও মানসিক বিকাশ এবং পুষ্টি পরামর্শ", "শিশুদের টিকাদান ও অ্যালার্জিজনিত সমস্যা"]}, {"id": 40, "featured": false, "name": "ডাঃ মোঃ দেলোয়ার হোসেন", "degrees": "এমবিবিএস, ডি-অর্থো, এমএস (অর্থোপেডিক্স)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "অর্থোপেডিক্স", "specialty": "হাড়, জোড়া, বাত-ব্যথা ও ট্রমা সার্জন", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শুক্রবার সকাল ৯টা - বিকাল ৫টা", "phone": "01711105480", "displayPhone": "০১৭১১-১০৫৪৮০", "image": "", "diseases": ["হাড় ভাঙা, মচকানো ও দুর্ঘটনা পরবর্তী ট্রমা সার্জারি", "কোমর, ঘাড়, হাঁটু ও মেরুদণ্ডের ব্যথা", "বাত-ব্যথা, আর্থ্রাইটিস ও অস্টিওপরোসিস", "জন্মগত হাত-পায়ের বাঁকা ও পঙ্গুত্ব চিকিৎসা"]}, {"id": 41, "featured": false, "name": "ডাঃ শামীমা নাসরিন", "degrees": "এমবিবিএস, এমডি (নিউরোলজি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর কমিউনিটি মেডিকেল কলেজ হাসপাতাল", "department": "নিউরোমেডিসিন", "specialty": "মস্তিষ্ক, স্নায়ু ও স্ট্রোক বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি থেকে বৃহস্পতিবার বিকাল ৪টা - রাত ৮টা", "phone": "01711105617", "displayPhone": "০১৭১১-১০৫৬১৭", "image": "", "diseases": ["স্ট্রোক, প্যারালাইসিস ও হাত-পা অবশ হয়ে যাওয়া", "মাইগ্রেন ও দীর্ঘমেয়াদী মাথাব্যথা", "খিঁচুনি, মৃগীরোগ ও স্মৃতিভ্রংশ (ডিমেনশিয়া)", "হাত-পা কাঁপা (পারকিনসন) ও স্নায়বিক দুর্বলতা"]}, {"id": 42, "featured": false, "name": "ডাঃ মোঃ লুৎফর রহমান", "degrees": "এমবিবিএস, বিসিএস (স্বাস্থ্য), এফসিপিএস (সার্জারি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "জেনারেল সার্জারি", "specialty": "জেনারেল ও ল্যাপারোস্কোপিক সার্জন", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি, সোম ও বুধবার বিকাল ৪টা - রাত ৮টা", "phone": "01711105754", "displayPhone": "০১৭১১-১০৫৭৫৪", "image": "", "diseases": ["ল্যাপারোস্কোপিক পদ্ধতিতে পিত্তথলির পাথর ও অ্যাপেন্ডিক্স অপারেশন", "হার্নিয়া, হাইড্রোসিল ও পাইলস-ফিস্টুলা অপারেশন", "স্তন ও শরীরের যেকোনো টিউমার ও ফোঁড়া অপারেশন", "পেটের ও অন্ত্রের জরুরি সার্জারি"]}, {"id": 43, "featured": false, "name": "ডাঃ ইসরাত জাহান", "degrees": "এমবিবিএস, ডিএলও, এমএস (ইএনটি)", "designation": "বিশেষজ্ঞ চিকিৎসক, হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "department": "নাক, কান ও গলা", "specialty": "নাক, কান, গলা বিশেষজ্ঞ ও হেড-নেক সার্জন", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি রবি, মঙ্গল ও বৃহস্পতিবার বিকাল ৩টা - রাত ৭টা", "phone": "01711105891", "displayPhone": "০১৭১১-১০৫৮৯১", "image": "", "diseases": ["কানে কম শোনা, কান পাকা ও কানের পর্দা জোড়া লাগানো", "নাকের পলিপ, সাইনোসাইটিস ও নাকের হাড় বাঁকা অপারেশন", "টনসিল, গলা ব্যথা ও কণ্ঠস্বর পরিবর্তনের চিকিৎসা", "থাইরয়েড গ্রন্থি ও গলার টিউমার সার্জারি"]}, {"id": 44, "featured": false, "name": "ডাঃ মোঃ মনিরুজ্জামান", "degrees": "এমবিবিএস, ডিডিভি (বিএসএমএমইউ)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "চর্ম ও যৌন", "specialty": "চর্ম, অ্যালার্জি ও যৌনরোগ বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতিদিন বিকাল ৫টা - রাত ৯টা (শুক্রবার বন্ধ)", "phone": "01711106028", "displayPhone": "০১৭১১-১০৬০২৮", "image": "", "diseases": ["একজিমা, সোরিয়াসিস, দাদ ও ছত্রাকজনিত চর্মরোগ", "ব্রণ, মেছতা, চুল পড়া ও ত্বকের অ্যালার্জি", "শ্বেতী রোগ ও নখের সমস্যা", "যৌনবাহিত রোগ ও পুরুষ-মহিলাদের যৌন স্বাস্থ্য সমস্যা"]}, {"id": 45, "featured": false, "name": "ডাঃ মাহবুবা আক্তার", "degrees": "এমবিবিএস, ডিও, এফসিপিএস (চক্ষু)", "designation": "বিশেষজ্ঞ চিকিৎসক, প্রাইম মেডিকেল কলেজ হাসপাতাল, রংপুর", "department": "চক্ষু রোগ", "specialty": "চক্ষু বিশেষজ্ঞ ও ফ্যাকো সার্জন", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শুক্রবার সকাল ৯টা - বিকাল ৫টা", "phone": "01711106165", "displayPhone": "০১৭১১-১০৬১৬৫", "image": "", "diseases": ["আধুনিক ফ্যাকো পদ্ধতিতে সেলাইবিহীন ছানি অপারেশন", "চোখের পাওয়ার পরীক্ষা, গ্লুকোমা ও রেটিনার রোগ", "চোখ লাল হওয়া, পানি পড়া ও অ্যালার্জি চিকিৎসা", "ডায়াবেটিক রেটিনোপ্যাথি ও শিশুদের চোখের সমস্যা"]}, {"id": 46, "featured": false, "name": "ডাঃ মোঃ জহুরুল ইসলাম", "degrees": "এমবিবিএস, এমডি (এন্ডোক্রাইনোলজি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "ডায়াবেটিস ও হরমোন", "specialty": "ডায়াবেটিস, থাইরয়েড ও হরমোন বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি থেকে বৃহস্পতিবার বিকাল ৪টা - রাত ৮টা", "phone": "01711106302", "displayPhone": "০১৭১১-১০৬৩০২", "image": "", "diseases": ["টাইপ-১, টাইপ-২ ও গর্ভকালীন ডায়াবেটিস নিয়ন্ত্রণ", "থাইরয়েড হরমোনের সমস্যা (হাইপো ও হাইপার থাইরয়েডিজম)", "অতিরিক্ত ওজন, স্থূলতা ও হরমোনজনিত বন্ধ্যাত্ব", "শারীরিক বৃদ্ধি ও পিটুইটারি গ্রন্থির রোগ"]}, {"id": 47, "featured": false, "name": "ডাঃ সাদিয়া আফরিন", "degrees": "এমবিবিএস, এমডি (গ্যাস্ট্রোএন্টারোলজি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "গ্যাস্ট্রোএন্টারোলজি", "specialty": "পরিপাকতন্ত্র, লিভার ও প্যানক্রিয়াস বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি, সোম ও বুধবার বিকাল ৪টা - রাত ৮টা", "phone": "01711106439", "displayPhone": "০১৭১১-১০৬৪৩৯", "image": "", "diseases": ["দীর্ঘমেয়াদী অ্যাসিডিটি, আইবিএস (IBS) ও কোষ্ঠকাঠিন্য", "হেপাটাইটিস বি ও সি, ফ্যাটি লিভার ও লিভার সিরোসিস", "এন্ডোস্কোপি ও কোলনোস্কোপি পরীক্ষা ও চিকিৎসা", "পিত্তনালী ও অগ্ন্যাশয়ের (প্যানক্রিয়াস) রোগ"]}, {"id": 48, "featured": false, "name": "ডাঃ মোঃ আমিনুল ইসলাম", "degrees": "এমবিবিএস, ডিটিসিডি, এমডি (চেস্ট)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর কমিউনিটি মেডিকেল কলেজ হাসপাতাল", "department": "বক্ষব্যাধি", "specialty": "বক্ষব্যাধি, অ্যাজমা ও শ্বাসতন্ত্র বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি রবি, মঙ্গল ও বৃহস্পতিবার বিকাল ৩টা - রাত ৭টা", "phone": "01711106576", "displayPhone": "০১৭১১-১০৬৫৭৬", "image": "", "diseases": ["হাঁপানি (অ্যাজমা), সিওপিডি ও দীর্ঘমেয়াদী কাশি", "নিউমোনিয়া, যক্ষ্মা (টিবি) ও ফুসফুসের সংক্রমণ", "ফুসফুসে পানি জমা ও শ্বাসকষ্টজনিত জটিলতা", "ধূমপানজনিত ফুসফুসের রোগ ও স্লিপ অ্যাপনিয়া"]}, {"id": 49, "featured": false, "name": "ডাঃ নাসরিন আক্তার", "degrees": "এমবিবিএস, এমডি (অনকোলজি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "ক্যান্সার রোগ", "specialty": "ক্যান্সার ও টিউমার বিশেষজ্ঞ (অনকোলজিস্ট)", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতিদিন বিকাল ৫টা - রাত ৯টা (শুক্রবার বন্ধ)", "phone": "01711106713", "displayPhone": "০১৭১১-১০৬৭১৩", "image": "", "diseases": ["স্তন, জরায়ুমুখ, ফুসফুস ও পরিপাকতন্ত্রের ক্যান্সার চিকিৎসা", "কেমোথেরাপি, হরমোন থেরাপি ও টার্গেটেড থেরাপি", "প্রাথমিক পর্যায়ে ক্যান্সার স্ক্রিনিং ও পরামর্শ", "ক্যান্সার রোগীদের ব্যথা নিয়ন্ত্রণ ও প্যালিয়েটিভ কেয়ার"]}, {"id": 50, "featured": false, "name": "ডাঃ মোঃ শাহজাহান আলী", "degrees": "এমবিবিএস, এমডি (সাইকিয়াট্রি)", "designation": "বিশেষজ্ঞ চিকিৎসক, হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "department": "মানসিক রোগ", "specialty": "মনোরোগ ও মস্তিষ্ক বিশেষজ্ঞ", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শুক্রবার সকাল ৯টা - বিকাল ৫টা", "phone": "01711106850", "displayPhone": "০১৭১১-১০৬৮৫০", "image": "", "diseases": ["বিষণ্ণতা, অতিরিক্ত দুশ্চিন্তা ও প্যানিক অ্যাটাক", "ঘুমের সমস্যা (ইনসমনিয়া) ও মানসিক চাপ ব্যবস্থাপনা", "সিজোফ্রেনিয়া, বাইপোলার ডিসঅর্ডার ও ওসিডি (OCD)", "মাদকাসক্তি নিরাময় ও শিশু-কিশোরদের আচরণগত সমস্যা"]}, {"id": 51, "featured": false, "name": "ডাঃ তানজিনা হক", "degrees": "বিডিএস (ঢাকা), পিজিটি (ওরাল সার্জারি)", "designation": "বিশেষজ্ঞ চিকিৎসক, রংপুর মেডিকেল কলেজ ও হাসপাতাল", "department": "দাঁত ও মুখগহ্বর", "specialty": "ডেন্টাল সার্জন ও অর্থোডন্টিস্ট", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি থেকে বৃহস্পতিবার বিকাল ৪টা - রাত ৮টা", "phone": "01711106987", "displayPhone": "০১৭১১-১০৬৯৮৭", "image": "", "diseases": ["ব্যথামুক্ত দাঁত তোলা ও রুট ক্যানেল চিকিৎসা", "আঁকাবাঁকা দাঁত সোজা করা (ব্রেসেস) ও স্কেলিং", "কৃত্রিম দাঁত সংযোজন ও ডেন্টাল ইমপ্লান্ট", "মাড়ি থেকে রক্ত পড়া ও মুখের ঘা চিকিৎসা"]}, {"id": 52, "featured": false, "name": "ডাঃ মোঃ সোহেল রানা", "degrees": "এমবিবিএস, এমডি (নেফ্রোলজি)", "designation": "বিশেষজ্ঞ চিকিৎসক, প্রাইম মেডিকেল কলেজ হাসপাতাল, রংপুর", "department": "কিডনি রোগ", "specialty": "কিডনি ও মেডিসিন বিশেষজ্ঞ (নেফ্রোলজিস্ট)", "chamber": "হাইপারটেনশন এন্ড রিসার্চ সেন্টার, রংপুর", "schedule": "প্রতি শনি, সোম ও বুধবার বিকাল ৪টা - রাত ৮টা", "phone": "01711107124", "displayPhone": "০১৭১১-১০৭১২৪", "image": "", "diseases": ["দীর্ঘমেয়াদী কিডনি রোগ (CKD) ও ডায়ালাইসিস পরামর্শ", "প্রস্রাবে প্রোটিন যাওয়া ও হাত-পা ফুলে যাওয়া", "উচ্চ রক্তচাপ ও ডায়াবেটিসজনিত কিডনি জটিলতা", "কিডনির প্রদাহ (নেফ্রাইটিস) ও ইলেক্ট্রোলাইট ভারসাম্যহীনতা"]}];
+  let selectedDoctor = null;
+
+  function getWaLink(doc, customText) {
+    const cleanPhone = doc.phone.startsWith('0') ? '88' + doc.phone : doc.phone;
+    const text = customText || `আসসালামু আলাইকুম, আমি ${doc.name} (${doc.department}) স্যারের সিরিয়াল নিতে চাই।`;
+    return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`;
+  }
+
+  function handlePhotoUpload(docId, event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const doc = doctors.find(d => d.id === docId);
+      if (doc) {
+        doc.image = e.target.result;
+        renderFeatured();
+        filterDoctors();
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function renderFeatured() {
+    const doc = doctors[0];
+    const container = document.getElementById('featured-doctor');
+    const diseasesHtml = doc.diseases.map(d => `<li>${d}</li>`).join('');
+    const photoHtml = doc.image
+      ? `<img src="${doc.image}" alt="${doc.name}">`
+      : `<div class="photo-placeholder">👨‍⚕️<br>ডাঃ শুভ স্যারের<br>ছবি যুক্ত করুন</div>`;
+
+    container.innerHTML = `
+      <span class="featured-badge">★ প্রধান বিশেষজ্ঞ চিকিৎসক (ইউরোলজি বিভাগ)</span>
+      <div class="featured-grid">
+        <div class="photo-box">
+          ${photoHtml}
+          <label class="upload-label">
+            📷 ছবি পরিবর্তন / আপলোড
+            <input type="file" accept="image/*" style="display:none" onchange="handlePhotoUpload(${doc.id}, event)">
+          </label>
+        </div>
+        <div class="featured-info">
+          <h2>${doc.name}</h2>
+          <div class="specialty-tag">${doc.specialty}</div>
+          <div class="degrees">${doc.degrees}</div>
+          <div class="designation">${doc.designation}</div>
+          <div class="meta-box">
+            <div><strong>চেম্বার:</strong> ${doc.chamber}</div>
+            <div><strong>রোগী দেখার সময়:</strong> ${doc.schedule}</div>
+            <div><strong>সিরিয়ালের জন্য:</strong> ${doc.displayPhone}</div>
+          </div>
+          <div class="action-group">
+            <button class="btn btn-book" onclick="openModal(${doc.id})">📝 অনলাইন সিরিয়াল</button>
+            <a href="${getWaLink(doc)}" target="_blank" class="btn btn-wa">💬 হোয়াটসঅ্যাপ</a>
+            <a href="tel:${doc.phone}" class="btn btn-call">📞 কল: ${doc.displayPhone}</a>
+          </div>
+        </div>
+        <div class="featured-diseases">
+          <h3>যে সকল রোগের চিকিৎসা ও অপারেশন করা হয়:</h3>
+          <ul>${diseasesHtml}</ul>
+        </div>
+      </div>
+    `;
+  }
+
+  function populateDepartments() {
+    const select = document.getElementById('deptFilter');
+    const depts = [...new Set(doctors.map(d => d.department))];
+    depts.forEach(dept => {
+      const opt = document.createElement('option');
+      opt.value = dept;
+      opt.textContent = dept;
+      select.appendChild(opt);
+    });
+  }
+
+  function renderDoctors(list) {
+    const grid = document.getElementById('doctorsGrid');
+    const countBadge = document.getElementById('resultCount');
+    countBadge.textContent = `দেখানো হচ্ছে: ${list.length} জন ডাক্তার`;
+
+    grid.innerHTML = list.map(doc => {
+      const avatarContent = doc.image ? `<img src="${doc.image}" alt="${doc.name}">` : `👨‍⚕️`;
+      return `
+      <div class="doc-card">
+        <div>
+          <div class="doc-top">
+            <div class="doc-avatar-wrap">
+              <div class="doc-avatar">${avatarContent}</div>
+              <label class="mini-upload">
+                + ছবি দিন
+                <input type="file" accept="image/*" style="display:none" onchange="handlePhotoUpload(${doc.id}, event)">
+              </label>
+            </div>
+            <div>
+              <span class="dept-pill">#${doc.id} • ${doc.department}</span>
+              <h3>${doc.name}</h3>
+              <div class="deg">${doc.degrees}</div>
+              <div class="spec">${doc.specialty}</div>
+              <div class="inst">${doc.designation}</div>
+            </div>
+          </div>
+          <div class="disease-list">
+            <strong>বিশেষজ্ঞ সেবা ও চিকিৎসা সমূহ:</strong>
+            <ul>
+              ${doc.diseases.map(d => `<li>${d}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+        <div class="doc-footer">
+          <div><strong>সময়:</strong> ${doc.schedule}</div>
+          <div class="card-btns">
+            <button class="btn btn-book" onclick="openModal(${doc.id})">📝 সিরিয়াল ফর্ম</button>
+            <a href="${getWaLink(doc)}" target="_blank" class="btn btn-wa">💬 হোয়াটসঅ্যাপ</a>
+            <a href="tel:${doc.phone}" class="btn btn-call">📞 কল</a>
+          </div>
+        </div>
+      </div>
+    `}).join('');
+  }
+
+  function filterDoctors() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    const dept = document.getElementById('deptFilter').value;
+
+    const filtered = doctors.filter(doc => {
+      const matchDept = (dept === 'all' || doc.department === dept);
+      const text = `${doc.name} ${doc.department} ${doc.specialty} ${doc.degrees} ${doc.diseases.join(' ')}`.toLowerCase();
+      const matchQuery = text.includes(query);
+      return matchDept && matchQuery;
+    });
+
+    renderDoctors(filtered);
+  }
+
+  function openModal(docId) {
+    selectedDoctor = doctors.find(d => d.id === docId);
+    if (!selectedDoctor) return;
+    document.getElementById('modalDocInfo').textContent = `${selectedDoctor.name} (${selectedDoctor.department})`;
+    document.getElementById('bookingSuccess').style.display = 'none';
+    document.getElementById('serialForm').reset();
+    document.getElementById('bookingModal').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('bookingModal').classList.remove('active');
+  }
+
+  function submitSerial(e) {
+    e.preventDefault();
+    const pName = document.getElementById('patientName').value;
+    const pPhone = document.getElementById('patientPhone').value;
+    const sDate = document.getElementById('serialDate').value;
+    const successBox = document.getElementById('bookingSuccess');
+    successBox.innerHTML = `✅ ধন্যবাদ <strong>${pName}</strong>! ${selectedDoctor.name}-এর চেম্বারে <strong>${sDate}</strong> তারিখের জন্য আপনার সিরিয়াল অনুরোধ গৃহীত হয়েছে। শীঘ্রই ${pPhone} নম্বরে যোগাযোগ করা হবে।`;
+    successBox.style.display = 'block';
+  }
+
+  function sendWhatsAppBooking() {
+    if (!selectedDoctor) return;
+    const pName = document.getElementById('patientName').value || "উল্লেখ নেই";
+    const pPhone = document.getElementById('patientPhone').value || "উল্লেখ নেই";
+    const pAge = document.getElementById('patientAgeAddress').value || "উল্লেখ নেই";
+    const sDate = document.getElementById('serialDate').value || "উল্লেখ নেই";
+    const pProb = document.getElementById('patientProblem').value || "সাধারণ পরামর্শ";
+
+    const msg = `আসসালামু আলাইকুম, আমি সিরিয়াল নিতে চাই:\nডাক্তার: ${selectedDoctor.name} (${selectedDoctor.department})\nরোগীর নাম: ${pName}\nমোবাইল: ${pPhone}\nবয়স ও ঠিকানা: ${pAge}\nতারিখ: ${sDate}\nসমস্যা: ${pProb}`;
+    window.open(getWaLink(selectedDoctor, msg), '_blank');
+  }
+
+  document.getElementById('searchInput').addEventListener('input', filterDoctors);
+  document.getElementById('deptFilter').addEventListener('change', filterDoctors);
+
+  renderFeatured();
+  populateDepartments();
+  renderDoctors(doctors);
+</script>
+</body>
+</html>
